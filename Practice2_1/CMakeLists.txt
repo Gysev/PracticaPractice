@@ -12,6 +12,8 @@ add_executable(${PROJECT_NAME} WIN32
 target_compile_definitions(${PROJECT_NAME} PRIVATE UNICODE _UNICODE)
 
 if(MSVC)
+  # Исходники в UTF-8: без этого кириллица в строках превращается в «кракозябры».
+  target_compile_options(${PROJECT_NAME} PRIVATE /utf-8)
   # Статический CRT — один .exe без vcruntime140.dll для типичной установки MSVC
   set_property(TARGET ${PROJECT_NAME} PROPERTY
     MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

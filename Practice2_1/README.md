@@ -6,10 +6,32 @@
 
 ## Сборка (Windows, Visual Studio 2022)
 
-Из **корня этого репозитория**:
+### Быстро: `build.bat`
+
+Откройте **новое** окно cmd, перейдите в папку проекта и запустите сборку:
+
+```bat
+cd /d c:\Users\user\Desktop\PracticaPractice\Practice2_1
+build.bat
+```
+
+Скрипт ищет `cmake` в `PATH` или в стандартной установке (`C:\Program Files\CMake\bin\`).
+
+**Если CMake ещё не стоит** — установите и **закройте/откройте cmd снова**:
 
 ```powershell
-cd Practice2_1
+winget install --id Kitware.CMake -e
+```
+
+При установке с [cmake.org](https://cmake.org/download/) включите **Add CMake to the system PATH**.
+
+### Частая ошибка в cmd
+
+Не дописывайте `cmake` к пути папки: должно быть `...\Practice2_1`, а не `Practice2_1cmake`. Команды — **каждая с новой строки** (или через `&` между ними).
+
+### Вручную из `Practice2_1`
+
+```powershell
 cmake -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release
 ```
@@ -39,6 +61,3 @@ cmake --build build-ninja
 
 Второй экземпляр показывает сообщение и **сразу выходит** до регистрации иконки.
 
-## Примечание про архив друга
-
-Исходного ZIP в доступной области рабочей среды не было; решение создано заново под формулировку задания. При необходимости можно сравнить с работой одногруппника вручную.

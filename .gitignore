@@ -1,2 +1,4 @@
 **/build/
 cmake-build*/
+_zip_extract_preview/
+.vs/

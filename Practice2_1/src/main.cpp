@@ -134,11 +134,15 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT msg, WPARAM wParam,
             return DefWindowProcW(hwnd, msg, wParam, lParam);
         }
         case WM_APP_TRAY: {
-            if (lParam == WM_LBUTTONUP) {
+            // После NIM_SETVERSION + NOTIFYICON_VERSION_4 код события в LOWORD(lParam),
+            // HIWORD — uID иконки; сравнивать целиком с WM_* нельзя.
+            const UINT tray_evt = LOWORD(lParam);
+            if (tray_evt == WM_LBUTTONUP || tray_evt == NIN_SELECT) {
                 ShowMainWindow();
                 return 0;
             }
-            if (lParam == WM_RBUTTONUP) {
+            if (tray_evt == WM_RBUTTONUP || tray_evt == WM_CONTEXTMENU ||
+                tray_evt == NIN_KEYSELECT) {
                 POINT pt{};
                 GetCursorPos(&pt);
                 TrackTrayContextMenu(pt);
