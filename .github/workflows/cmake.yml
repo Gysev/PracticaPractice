@@ -1,0 +1,32 @@
+name: CMake Windows (Practice2_1)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "Practice2_1/**"
+      - ".github/workflows/cmake.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "Practice2_1/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: Practice2_1
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Binary exists
+        run: Test-Path build/Release/practice_tray_app.exe
